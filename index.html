@@ -35,8 +35,8 @@
   <section class="hero">
     <span class="kicker">Support</span>
     <h1>Everything you need to keep DNS Pilot running.</h1>
-    <p>DNS Pilot is a remote control for your DNS filter. Add your account, watch the queries
-       roll in, and change any setting without opening a browser.</p>
+    <p>DNS Pilot is a remote control for <a href="https://nextdns.io">NextDNS</a>. Add your
+       account, watch the queries roll in, and change any setting without opening a browser.</p>
   </section>
 
   <div class="grid">
@@ -60,13 +60,33 @@
     </div>
   </div>
 
+  <h2 class="section">Get your API key</h2>
+  <div class="card">
+    <p>DNS Pilot talks to <a href="https://nextdns.io">NextDNS</a> with your own API key — there
+       is no account with us and no sign-in screen. Getting the key takes about a minute:</p>
+    <ol>
+      <li>Sign in at <a href="https://my.nextdns.io/login">my.nextdns.io</a>. A free NextDNS
+          account is enough.</li>
+      <li>Click your e-mail address in the top-right corner, then <strong>Account</strong>.</li>
+      <li>Scroll to the <strong>API</strong> section at the bottom of the page.</li>
+      <li>Click <strong>Generate API key</strong>, or copy the key that is already there.</li>
+      <li>In DNS Pilot, open <strong>Settings → Accounts → Add account</strong>, paste the key
+          and save.</li>
+    </ol>
+    <a class="button" href="https://my.nextdns.io/account">Open my.nextdns.io/account</a>
+  </div>
+
   <h2 class="section">Frequently asked</h2>
 
   <details>
     <summary>Where do I find my API key?</summary>
     <div class="body">
-      <p>Sign in to the NextDNS dashboard, open <em>Account</em>, then <em>API</em>. Create a key
-         and copy it. DNS Pilot only needs read/write access to your own profiles.</p>
+      <p>Sign in at <a href="https://my.nextdns.io/login">my.nextdns.io</a>, click your e-mail
+         address in the top-right corner, choose <em>Account</em>, then scroll to the
+         <em>API</em> section at the bottom of the page. Copy the key, or generate a new one.</p>
+      <p>Paste it in DNS Pilot under <em>Settings → Accounts → Add account</em>. The key is kept
+         in the iOS Keychain and only sent to api.nextdns.io.</p>
+      <p><a href="https://my.nextdns.io/account">Open the NextDNS account page →</a></p>
     </div>
   </details>
 

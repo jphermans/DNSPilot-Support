@@ -130,6 +130,11 @@ header.bar .spacer { flex: 1; }
 }
 .card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.01em; }
 .card p { margin: 0; color: var(--text-secondary); font-size: 14.5px; }
+.card ol, .card ul { margin: 10px 0 0; padding-left: 20px; color: var(--text-secondary); font-size: 14.5px; }
+.card li { margin-bottom: 6px; }
+.card li:last-child { margin-bottom: 0; }
+.card strong { color: var(--text); }
+.card .button { margin-top: 14px; }
 .card .icon { font-size: 20px; margin-bottom: 8px; display: block; }
 
 h2.section {
