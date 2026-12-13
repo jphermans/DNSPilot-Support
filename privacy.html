@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Pilot — Privacy</title>
+<meta name="theme-color" content="#054E5A">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var stored = localStorage.getItem("dnspilot.theme");
+    if (stored === "light" || stored === "dark") {
+      document.documentElement.setAttribute("data-theme", stored);
+    }
+  })();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="inner">
+    <img src="icon.png" alt="">
+    <span class="name">DNS Pilot</span>
+    <span class="spacer"></span>
+    <a class="theme-toggle" href="index.html">← Support</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Privacy</span>
+    <h1>Nothing leaves your phone that does not have to.</h1>
+    <p>DNS Pilot is a client for your own DNS account. It has no analytics, no crash reporting,
+       no advertising and no third-party SDK.</p>
+  </section>
+
+  <h2 class="section">What is stored</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>API key</h3>
+      <p>Stored in the iOS Keychain as a synchronizable item, so it can follow you through
+         iCloud Keychain. It is never written to a plain file and never logged.</p>
+    </div>
+    <div class="card">
+      <h3>Accounts and preferences</h3>
+      <p>Account names, profile order, appearance, language and time range live in the app's
+         own storage and, if iCloud sync is on, in iCloud key-value storage.</p>
+    </div>
+    <div class="card">
+      <h3>Widget snapshot</h3>
+      <p>The numbers your widgets show are kept in a shared container on the device, so the
+         widget can render without waking the app.</p>
+    </div>
+  </div>
+
+  <h2 class="section">Network</h2>
+  <details>
+    <summary>Which servers does the app talk to?</summary>
+    <div class="body">
+      <p><strong>api.nextdns.io</strong> — your profiles, analytics, logs and settings, signed with
+         your own API key.</p>
+      <p><strong>test.nextdns.io</strong> — a public endpoint that reports which resolver answered.
+         It is used only for the connection card and sends nothing about you.</p>
+      <p><strong>icons.duckduckgo.com</strong> — optional favicons in domain lists. Turn them off in
+         Settings → Preferences → Show Favicons.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Is anything sent to JPHsystems?</summary>
+    <div class="body">
+      <p>No. There is no server component, no telemetry and no account with us. If you mail
+         support, only what you choose to write is sent.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>What about the demo account?</summary>
+    <div class="body">
+      <p>It is generated on the device with a fixed seed and never leaves it. Deleting the app
+         deletes the demo data.</p>
+    </div>
+  </details>
+
+  <h2 class="section">Your choices</h2>
+  <details>
+    <summary>How do I remove everything?</summary>
+    <div class="body">
+      <p>Remove the account in Settings → Accounts (this deletes the key from the Keychain), or
+         delete the app to remove all local data. Turning off iCloud sync stops new data from
+         being mirrored to your other devices.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I contact you about privacy?</summary>
+    <div class="body">
+      <p>Mail <a href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20privacy">support@jphsystems.io</a>.</p>
+    </div>
+  </details>
+
+  <footer>
+    <span>© 2026 JPHsystems · last updated 13 December 2026</span>
+    <span><a href="index.html">Support</a> · <a href="https://github.com/jphermans/DNSPilot">GitHub</a></span>
+  </footer>
+
+</main>
+
+</body>
+</html>
