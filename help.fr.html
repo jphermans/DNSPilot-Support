@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Pilot — Aide</title>
+<meta name="description" content="Un tour complet de chaque écran de l’app : ce qu’il montre, d’où viennent les chiffres et ce que change chaque réglage.">
+<meta name="theme-color" content="#054E5A">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var stored = localStorage.getItem("dnspilot.theme");
+    if (stored === "light" || stored === "dark") document.documentElement.setAttribute("data-theme", stored);
+  })();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="inner">
+    <img src="icon.png" alt="">
+    <span class="name">DNS Pilot</span>
+    <span class="spacer"></span>
+    <a class="theme-toggle" href="index.html">← Assistance</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change appearance">
+      <span class="dot"></span><span id="themeLabel">System</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Aide</span>
+    <h1>Comment fonctionne DNS Pilot</h1>
+    <p>Un tour complet de chaque écran de l’app : ce qu’il montre, d’où viennent les chiffres et ce que change chaque réglage.</p>
+    <nav class="langs"><a href="help.html">EN</a> · <a href="help.nl.html">NL</a> · <a href="help.fr.html" class=current>FR</a> · <a href="help.de.html">DE</a> · <a href="help.zh.html">中文</a></nav>
+  </section>
+  <h2 class="section">ℹ️ Vue d&#x27;ensemble</h2>
+  <div class="card">
+    <h3>Ce que fait DNS Pilot</h3>
+    <p>DNS Pilot est la télécommande de votre compte NextDNS. L&#x27;app utilise l&#x27;API NextDNS avec votre propre clé, donc tout ce que vous voyez et modifiez ici correspond au site NextDNS.</p>
+    <div class="rule"></div>
+    <h3>Pas de compte, pas d&#x27;abonnement</h3>
+    <p>Aucune connexion chez nous et rien à acheter. Le seul compte est votre compte NextDNS, et grâce au profil de démonstration chaque écran fonctionne même sans.</p>
+  </div>
+
+  <h2 class="section">🔑 Premiers pas</h2>
+  <div class="card">
+    <h3>Ajouter votre compte</h3>
+    <p>Ouvrez Réglages, puis Comptes, puis Ajouter un compte. Connectez-vous sur my.nextdns.io, cliquez sur votre e-mail, ouvrez Compte et copiez la clé de la section API en bas de page. Collez-la dans l&#x27;app et enregistrez.</p>
+    <div class="rule"></div>
+    <h3>Choisir un profil</h3>
+    <p>Le menu en haut du tableau de bord liste tous les profils du compte. Tout dans l&#x27;app s&#x27;applique au profil choisi, y compris les widgets.</p>
+  </div>
+
+  <h2 class="section">📊 Le tableau de bord</h2>
+  <div class="card">
+    <h3>Requêtes, bloquées et autorisées</h3>
+    <p>Requêtes indique le nombre de demandes DNS traitées par le profil sur la période. Bloquées et Autorisées répartissent ce total entre refus et laissez-passer.</p>
+    <div class="rule"></div>
+    <h3>DNS chiffré et DNSSEC</h3>
+    <p>Le DNS chiffré est la part des requêtes arrivées en DNS-over-HTTPS ou DNS-over-TLS/QUIC. DNSSEC est la part des réponses validées cryptographiquement.</p>
+    <div class="rule"></div>
+    <h3>Le graphique</h3>
+    <p>Il montre la série de requêtes pour la période choisie. Touchez la puce de période pour passer de la dernière heure au jour, à la semaine, au mois ou aux trois mois, et changer le type de graphique.</p>
+    <div class="rule"></div>
+    <h3>Les répartitions</h3>
+    <p>Touchez une carte pour voir la liste complète derrière le chiffre : domaines, raisons de blocage, appareils, IP, destinations, pays ou types de requêtes, avec part et nombre.</p>
+  </div>
+
+  <h2 class="section">📡 État de la connexion</h2>
+  <div class="card">
+    <h3>Ce que vérifie la carte</h3>
+    <p>L&#x27;app demande à test.nextdns.io quel résolveur cet appareil utilise réellement, puis indique si c&#x27;est votre profil. La vérification se rafraîchit environ chaque minute : c&#x27;est un instantané.</p>
+    <div class="rule"></div>
+    <h3>Il indique « non protégé »</h3>
+    <p>L&#x27;appareil utilise un autre serveur DNS. Configurez les points de terminaison de votre profil, ou installez la configuration NextDNS, puis touchez la carte pour revérifier.</p>
+  </div>
+
+  <h2 class="section">📋 Le journal des requêtes</h2>
+  <div class="card">
+    <h3>Lire le journal</h3>
+    <p>Chaque ligne est une requête DNS : statut, domaine, appareil, protocole et heure. Le journal en direct s&#x27;actualise à l&#x27;intervalle défini dans Préférences.</p>
+    <div class="rule"></div>
+    <h3>Filtrer</h3>
+    <p>Filtrez par statut pour ne voir que les requêtes bloquées ou autorisées, ou par appareil pour isoler un client. Le champ de recherche filtre les domaines à la saisie.</p>
+    <div class="rule"></div>
+    <h3>Détail d&#x27;une requête</h3>
+    <p>Touchez une requête pour voir le nom exact, le type d&#x27;enregistrement, la réponse, l&#x27;appareil et chaque raison appliquée par le filtre.</p>
+    <div class="rule"></div>
+    <h3>Règles en un geste</h3>
+    <p>Depuis une requête, vous pouvez autoriser ou bloquer le domaine. L&#x27;app l&#x27;écrit aussitôt dans la liste d&#x27;autorisation ou de blocage du profil, et la requête suivante suit la règle.</p>
+  </div>
+
+  <h2 class="section">🎛️ Réglages</h2>
+  <div class="card">
+    <h3>Sécurité</h3>
+    <p>Threat Intelligence Feeds, Google Safe Browsing et les options de durcissement (cryptojacking, rebinding DNS, homographes IDN, typosquatting, DGA, domaines récents, DNS dynamique) bloquent les abus avant résolution.</p>
+    <div class="rule"></div>
+    <h3>Confidentialité</h3>
+    <p>Des listes comme OISD, AdGuard et EasyList, la protection contre le suivi natif des fabricants, plus vos propres listes d&#x27;autorisation et de blocage, qui priment toujours.</p>
+    <div class="rule"></div>
+    <h3>Contrôle parental</h3>
+    <p>Les filtres par catégorie bloquent des familles de sites, SafeSearch impose des résultats sûrs, le mode restreint YouTube filtre la vidéo, Block Bypass empêche de contourner le filtre et le temps de loisir assouplit le profil un moment.</p>
+    <div class="rule"></div>
+    <h3>Réécritures et journaux</h3>
+    <p>Les réécritures répondent à un nom avec une cible choisie au lieu d&#x27;interroger l&#x27;amont. Les réglages de journal décident si les requêtes sont conservées, combien de temps et si les IP clients le sont.</p>
+    <div class="rule"></div>
+    <h3>Performance</h3>
+    <p>ECS, Cache Boost et CNAME Flattening changent la façon dont le résolveur répond. Laissez-les par défaut sauf si vous savez pourquoi vous en avez besoin.</p>
+    <div class="rule"></div>
+    <h3>Points de terminaison</h3>
+    <p>Les adresses DNS-over-HTTPS, DNS-over-TLS et IPv4 ou IPv6 à configurer sur un appareil ou un routeur, prêtes à copier.</p>
+  </div>
+
+  <h2 class="section">👥 Comptes et profils</h2>
+  <div class="card">
+    <h3>Plusieurs comptes</h3>
+    <p>Chaque compte conserve sa clé API dans le trousseau iOS. Changez de compte dans le menu du tableau de bord ; chaque écran suit le compte et le profil choisis.</p>
+    <div class="rule"></div>
+    <h3>Partage</h3>
+    <p>Les profils se partagent par invitation. Un éditeur modifie les réglages, un lecteur regarde seulement. L&#x27;app masque les commandes interdites à votre rôle.</p>
+    <div class="rule"></div>
+    <h3>Widgets et Raccourcis</h3>
+    <p>Les widgets statistiques et connexion suivent chacun leur profil. L&#x27;action Raccourcis ouvre directement un onglet : un raccourci peut atterrir dans le journal ou les réglages.</p>
+  </div>
+
+  <h2 class="section">🔒 Profil de démonstration et confidentialité</h2>
+  <div class="card">
+    <h3>Le profil de démonstration</h3>
+    <p>Sans compte, l&#x27;app crée un compte de démonstration généré sur l&#x27;appareil avec une graine fixe. Chaque écran devient utilisable et rien n&#x27;est envoyé.</p>
+    <div class="rule"></div>
+    <h3>Ce qui quitte l&#x27;appareil</h3>
+    <p>Uniquement des requêtes vers api.nextdns.io pour votre compte et vers test.nextdns.io pour le contrôle public. Aucune analytique, aucun rapport de plantage, aucun SDK publicitaire.</p>
+    <div class="rule"></div>
+    <h3>Votre clé API</h3>
+    <p>Elle est stockée dans le trousseau et envoyée uniquement à api.nextdns.io, dans l&#x27;en-tête. La régénérer sur my.nextdns.io déconnecte l&#x27;app jusqu&#x27;à l&#x27;ajout de la nouvelle clé.</p>
+  </div>
+
+  <h2 class="section">🛠️ Dépannage</h2>
+  <div class="card">
+    <h3>Rien ne se charge</h3>
+    <p>Vérifiez Réglages puis Comptes. Si la clé a été régénérée sur le site, supprimez le compte et ajoutez-le avec la nouvelle clé.</p>
+    <div class="rule"></div>
+    <h3>Le journal est vide</h3>
+    <p>La journalisation est peut-être désactivée, ou la durée de conservation plus courte que la période choisie.</p>
+    <div class="rule"></div>
+    <h3>Certains réglages sont grisés</h3>
+    <p>Votre rôle sur ce profil est lecteur. Seul le propriétaire peut modifier les réglages, inviter ou supprimer le profil.</p>
+    <div class="rule"></div>
+    <h3>Toujours bloqué</h3>
+    <p>Écrivez à support@jphsystems.io avec votre version d&#x27;iOS, la version de l&#x27;app et une capture du problème.</p>
+  </div>
+
+  <div class="contact">
+    <div class="text">
+      <h3>Toujours bloqué ? Écrivez-nous</h3>
+      <p>support@jphsystems.io</p>
+    </div>
+    <a class="button" href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">support@jphsystems.io</a>
+  </div>
+
+  <footer>
+    <span>© 2026 JPHsystems · version 0.1.0</span>
+    <span><a href="index.html">Assistance</a> · <a href="privacy.html">Confidentialité</a></span>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var order = ["system", "light", "dark"];
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+    var root = document.documentElement;
+    var button = document.getElementById("themeToggle");
+    var label = document.getElementById("themeLabel");
+    function current() { return localStorage.getItem("dnspilot.theme") || "system"; }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+      label.textContent = labels[mode];
+      localStorage.setItem("dnspilot.theme", mode);
+    }
+    apply(current());
+    button.addEventListener("click", function () {
+      apply(order[(order.indexOf(current()) + 1) % order.length]);
+    });
+  })();
+</script>
+
+</body>
+</html>

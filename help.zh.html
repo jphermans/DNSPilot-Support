@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Pilot — 帮助</title>
+<meta name="description" content="完整说明 App 的每个界面：显示什么、数字从哪里来，以及每个开关会改变什么。">
+<meta name="theme-color" content="#054E5A">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var stored = localStorage.getItem("dnspilot.theme");
+    if (stored === "light" || stored === "dark") document.documentElement.setAttribute("data-theme", stored);
+  })();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="inner">
+    <img src="icon.png" alt="">
+    <span class="name">DNS Pilot</span>
+    <span class="spacer"></span>
+    <a class="theme-toggle" href="index.html">← 支持</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change appearance">
+      <span class="dot"></span><span id="themeLabel">System</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="kicker">帮助</span>
+    <h1>DNS Pilot 如何工作</h1>
+    <p>完整说明 App 的每个界面：显示什么、数字从哪里来，以及每个开关会改变什么。</p>
+    <nav class="langs"><a href="help.html">EN</a> · <a href="help.nl.html">NL</a> · <a href="help.fr.html">FR</a> · <a href="help.de.html">DE</a> · <a href="help.zh.html" class=current>中文</a></nav>
+  </section>
+  <h2 class="section">ℹ️ 概览</h2>
+  <div class="card">
+    <h3>DNS Pilot 的功能</h3>
+    <p>DNS Pilot 是你 NextDNS 账户的远程控制器。它使用你自己的 API 密钥通过 NextDNS API 工作，因此这里看到和修改的内容与 NextDNS 网站完全一致。</p>
+    <div class="rule"></div>
+    <h3>无需账户，无需订阅</h3>
+    <p>无需注册我们的账户，也没有任何内购。唯一涉及的是你的 NextDNS 账户；借助演示配置，即使没有账户每个界面也可正常使用。</p>
+  </div>
+
+  <h2 class="section">🔑 快速上手</h2>
+  <div class="card">
+    <h3>添加账户</h3>
+    <p>打开“设置”→“账户”→“添加账户”。登录 my.nextdns.io，点击邮箱地址，打开“账户”，复制页面底部 API 部分的密钥，粘贴到 App 并保存。</p>
+    <div class="rule"></div>
+    <h3>选择配置</h3>
+    <p>仪表板顶部的菜单列出账户中的所有配置。App 内的一切都作用于该处选中的配置，包括小组件。</p>
+  </div>
+
+  <h2 class="section">📊 仪表板</h2>
+  <div class="card">
+    <h3>查询、拦截与放行</h3>
+    <p>“查询”是该配置在所选时间段内处理的 DNS 请求数。“已拦截”和“已放行”把它分成被过滤拒绝和放行的部分。</p>
+    <div class="rule"></div>
+    <h3>加密 DNS 与 DNSSEC</h3>
+    <p>加密 DNS 是通过 DNS-over-HTTPS 或 DNS-over-TLS/QUIC 到达的请求占比。DNSSEC 是经加密验证的应答占比。</p>
+    <div class="rule"></div>
+    <h3>图表</h3>
+    <p>显示所选时间段的查询曲线。点击时间段按钮可在最近一小时、一天、一周、一个月或三个月之间切换，并可更改图表类型。</p>
+    <div class="rule"></div>
+    <h3>数据明细</h3>
+    <p>点击卡片可查看数字背后的完整列表：域名、拦截原因、设备、IP、目标、国家或查询类型，每项都带占比和数量。</p>
+  </div>
+
+  <h2 class="section">📡 连接状态</h2>
+  <div class="card">
+    <h3>卡片检查什么</h3>
+    <p>App 向 test.nextdns.io 查询本设备实际使用的解析器，并提示是否为你的配置。大约每分钟刷新一次，属于快照而非实时。</p>
+    <div class="rule"></div>
+    <h3>显示“未受保护”</h3>
+    <p>本设备使用了其他 DNS 服务器。请配置该配置的端点，或安装 NextDNS 配置文件，然后再次点击卡片检查。</p>
+  </div>
+
+  <h2 class="section">📋 查询日志</h2>
+  <div class="card">
+    <h3>如何阅读日志</h3>
+    <p>每一行是一条 DNS 请求：状态、域名、设备、协议和时间。实时日志会按“偏好设置”中的间隔自动刷新。</p>
+    <div class="rule"></div>
+    <h3>筛选</h3>
+    <p>按状态筛选可只看被拦截或只看被放行的请求，按设备筛选可定位单个客户端。搜索框会边输入边匹配域名。</p>
+    <div class="rule"></div>
+    <h3>请求详情</h3>
+    <p>点击一条请求可查看具体域名、记录类型、应答、设备以及过滤器给出的所有原因。</p>
+    <div class="rule"></div>
+    <h3>一键规则</h3>
+    <p>可以直接从请求中放行或拦截该域名。App 会立即写入当前配置的允许列表或阻止列表，下一条查询即会遵循新规则。</p>
+  </div>
+
+  <h2 class="section">🎛️ 设置</h2>
+  <div class="card">
+    <h3>安全</h3>
+    <p>威胁情报源、Google Safe Browsing 以及加固选项（挖矿劫持、DNS 重绑定、IDN 同形字、域名仿冒、DGA、新注册域名、动态 DNS）在解析前拦截滥用模式。</p>
+    <div class="rule"></div>
+    <h3>隐私</h3>
+    <p>OISD、AdGuard、EasyList 等列表，针对设备厂商的系统跟踪防护，以及你自己的允许列表和阻止列表。自有列表始终优先于公开列表。</p>
+    <div class="rule"></div>
+    <h3>家长控制</h3>
+    <p>分类过滤可拦截整类网站，SafeSearch 强制安全结果，YouTube 受限模式过滤视频，Block Bypass 阻止客户端绕过过滤，娱乐时间可临时放宽配置。</p>
+    <div class="rule"></div>
+    <h3>重写与日志</h3>
+    <p>重写可用你指定的目标直接应答，而不再向上游查询。日志设置决定是否保存查询、保存多久，以及是否保留客户端 IP。</p>
+    <div class="rule"></div>
+    <h3>性能</h3>
+    <p>ECS、缓存加速和 CNAME 展平会改变解析器的应答方式。除非明确知道用途，请保持默认。</p>
+    <div class="rule"></div>
+    <h3>端点</h3>
+    <p>用于在设备或路由器上配置的 DNS-over-HTTPS、DNS-over-TLS 和 IPv4/IPv6 地址，可直接复制。</p>
+  </div>
+
+  <h2 class="section">👥 账户与配置</h2>
+  <div class="card">
+    <h3>多个账户</h3>
+    <p>每个账户的 API 密钥都保存在 iOS 钥匙串中。在仪表板菜单切换账户，所有界面都会跟随所选账户与配置。</p>
+    <div class="rule"></div>
+    <h3>共享</h3>
+    <p>配置可通过邀请共享。编辑者可修改设置，查看者只能浏览。App 会隐藏当前角色无权使用的控件。</p>
+    <div class="rule"></div>
+    <h3>小组件与快捷指令</h3>
+    <p>统计与连接小组件各自跟随一个配置。“快捷指令”动作可直接打开某个标签页，让快捷指令直达日志或设置。</p>
+  </div>
+
+  <h2 class="section">🔒 演示配置与隐私</h2>
+  <div class="card">
+    <h3>演示配置</h3>
+    <p>没有账户时，App 会创建一个演示账户，在本机用固定种子生成。所有界面都可用，且不会向外发送任何数据。</p>
+    <div class="rule"></div>
+    <h3>哪些数据会离开设备</h3>
+    <p>仅向 api.nextdns.io（你的账户）和 test.nextdns.io（公开解析器检查）发出请求。没有分析统计、崩溃上报或广告 SDK。</p>
+    <div class="rule"></div>
+    <h3>你的 API 密钥</h3>
+    <p>密钥保存在钥匙串中，仅通过请求头发送给 api.nextdns.io。在 my.nextdns.io 重新生成会使 App 断开，直到你添加新密钥。</p>
+  </div>
+
+  <h2 class="section">🛠️ 疑难解答</h2>
+  <div class="card">
+    <h3>无法加载</h3>
+    <p>检查“设置”→“账户”。如果密钥已在网站重新生成，请删除账户并用新密钥重新添加。</p>
+    <div class="rule"></div>
+    <h3>日志为空</h3>
+    <p>该配置可能关闭了日志记录，或保留时间短于所选时间段。</p>
+    <div class="rule"></div>
+    <h3>部分开关为灰色</h3>
+    <p>你在该配置中的角色是查看者。只有所有者才能修改设置、邀请成员或删除配置。</p>
+    <div class="rule"></div>
+    <h3>仍未解决</h3>
+    <p>请将 iOS 版本、App 版本和问题界面截图发送至 support@jphsystems.io。</p>
+  </div>
+
+  <div class="contact">
+    <div class="text">
+      <h3>仍有问题？给我们发邮件</h3>
+      <p>support@jphsystems.io</p>
+    </div>
+    <a class="button" href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">support@jphsystems.io</a>
+  </div>
+
+  <footer>
+    <span>© 2026 JPHsystems · 版本 0.1.0</span>
+    <span><a href="index.html">支持</a> · <a href="privacy.html">隐私</a></span>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var order = ["system", "light", "dark"];
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+    var root = document.documentElement;
+    var button = document.getElementById("themeToggle");
+    var label = document.getElementById("themeLabel");
+    function current() { return localStorage.getItem("dnspilot.theme") || "system"; }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+      label.textContent = labels[mode];
+      localStorage.setItem("dnspilot.theme", mode);
+    }
+    apply(current());
+    button.addEventListener("click", function () {
+      apply(order[(order.indexOf(current()) + 1) % order.length]);
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Pilot — Help</title>
+<meta name="description" content="Een volledige uitleg van elk scherm in de app: wat het toont, waar de cijfers vandaan komen en wat elke schakelaar verandert.">
+<meta name="theme-color" content="#054E5A">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var stored = localStorage.getItem("dnspilot.theme");
+    if (stored === "light" || stored === "dark") document.documentElement.setAttribute("data-theme", stored);
+  })();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="inner">
+    <img src="icon.png" alt="">
+    <span class="name">DNS Pilot</span>
+    <span class="spacer"></span>
+    <a class="theme-toggle" href="index.html">← Ondersteuning</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change appearance">
+      <span class="dot"></span><span id="themeLabel">System</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Help</span>
+    <h1>Hoe DNS Pilot werkt</h1>
+    <p>Een volledige uitleg van elk scherm in de app: wat het toont, waar de cijfers vandaan komen en wat elke schakelaar verandert.</p>
+    <nav class="langs"><a href="help.html">EN</a> · <a href="help.nl.html" class=current>NL</a> · <a href="help.fr.html">FR</a> · <a href="help.de.html">DE</a> · <a href="help.zh.html">中文</a></nav>
+  </section>
+  <h2 class="section">ℹ️ Overzicht</h2>
+  <div class="card">
+    <h3>Wat DNS Pilot doet</h3>
+    <p>DNS Pilot is de afstandsbediening voor je NextDNS-account. De app werkt via de NextDNS-API met je eigen API-sleutel, dus alles wat je hier ziet en wijzigt, is precies wat de NextDNS-website toont.</p>
+    <div class="rule"></div>
+    <h3>Geen account, geen abonnement</h3>
+    <p>Er is geen aanmelding bij ons en niets te kopen. Het enige account is je NextDNS-account, en dankzij het demoprofiel werkt elk scherm ook zonder.</p>
+  </div>
+
+  <h2 class="section">🔑 Aan de slag</h2>
+  <div class="card">
+    <h3>Account toevoegen</h3>
+    <p>Open Instellingen, dan Accounts en dan Account toevoegen. Meld je aan op my.nextdns.io, klik op je e-mailadres, open Account en kopieer de sleutel uit de sectie API onderaan de pagina. Plak hem in de app en bewaar.</p>
+    <div class="rule"></div>
+    <h3>Kies een profiel</h3>
+    <p>Het menu boven aan het dashboard toont elk profiel van het account. Alles in de app geldt voor het profiel dat je daar kiest, ook de widgets.</p>
+  </div>
+
+  <h2 class="section">📊 Het dashboard</h2>
+  <div class="card">
+    <h3>Query&#x27;s, geblokkeerd en toegestaan</h3>
+    <p>Query&#x27;s is het aantal DNS-aanvragen dat het profiel in de gekozen periode beantwoordde. Geblokkeerd en Toegestaan splitsen dat aantal in wat de filter weigerde en doorliet.</p>
+    <div class="rule"></div>
+    <h3>Versleutelde DNS en DNSSEC</h3>
+    <p>Versleutelde DNS is het aandeel aanvragen dat via DNS-over-HTTPS of DNS-over-TLS/QUIC binnenkwam. DNSSEC is het aandeel antwoorden dat cryptografisch gevalideerd werd.</p>
+    <div class="rule"></div>
+    <h3>De grafiek</h3>
+    <p>Hij toont de queryreeks voor de gekozen periode. Tik op de periodeknop om te wisselen tussen het laatste uur, dag, week, maand of drie maanden, en om het grafiektype te wijzigen.</p>
+    <div class="rule"></div>
+    <h3>De uitsplitsingen</h3>
+    <p>Tik op een kaart voor de volledige lijst achter het getal: domeinen, blokkeerredenen, apparaten, IP&#x27;s, bestemmingen, landen of querytypen, elk met aandeel en aantal.</p>
+  </div>
+
+  <h2 class="section">📡 Verbindingsstatus</h2>
+  <div class="card">
+    <h3>Wat de kaart controleert</h3>
+    <p>De app vraagt aan test.nextdns.io welke resolver dit apparaat echt gebruikt en meldt of dat je profiel is. De controle vernieuwt ongeveer elke minuut, dus het is een momentopname.</p>
+    <div class="rule"></div>
+    <h3>Het meldt &#x27;niet beschermd&#x27;</h3>
+    <p>Het apparaat gebruikt een andere DNS-server. Stel de eindpunten van je profiel in of installeer de NextDNS-configuratie en tik daarna op de kaart om opnieuw te testen.</p>
+  </div>
+
+  <h2 class="section">📋 Het querylogboek</h2>
+  <div class="card">
+    <h3>Het logboek lezen</h3>
+    <p>Elke rij is één DNS-aanvraag: status, domein, apparaat, protocol en tijd. Live log vernieuwt zichzelf terwijl het open is, met het interval uit Voorkeuren.</p>
+    <div class="rule"></div>
+    <h3>Filteren</h3>
+    <p>Filter op status om alleen geblokkeerde of alleen toegestane aanvragen te zien, of op apparaat om één client te isoleren. Het zoekveld filtert domeinen terwijl je typt.</p>
+    <div class="rule"></div>
+    <h3>Aanvraagdetails</h3>
+    <p>Tik op een aanvraag voor de exacte naam, het recordtype, het antwoord, het apparaat en elke reden die de filter toepaste.</p>
+    <div class="rule"></div>
+    <h3>Regels met één tik</h3>
+    <p>Vanuit een aanvraag kun je het domein toestaan of blokkeren. De app schrijft het meteen naar de toelatings- of blokkeerlijst van het huidige profiel; de volgende query volgt de nieuwe regel.</p>
+  </div>
+
+  <h2 class="section">🎛️ Instellingen</h2>
+  <div class="card">
+    <h3>Beveiliging</h3>
+    <p>Threat Intelligence Feeds, Google Safe Browsing en de beveiligingsopties (cryptojacking, DNS-rebinding, IDN-homografen, typosquatting, DGA, nieuwe domeinen, dynamische DNS) blokkeren misbruikpatronen voordat ze uitpakken.</p>
+    <div class="rule"></div>
+    <h3>Privacy</h3>
+    <p>Blokkeerlijsten zoals OISD, AdGuard en EasyList, systeemtrackingbescherming voor fabrikanten, plus je eigen toelatings- en blokkeerlijst. Je eigen lijsten gaan altijd voor op gepubliceerde lijsten.</p>
+    <div class="rule"></div>
+    <h3>Ouderlijk toezicht</h3>
+    <p>Categoriefilters blokkeren hele soorten sites, SafeSearch forceert veilige resultaten, YouTube Restricted Mode filtert video, Block Bypass houdt clients binnen de filter en recreatietijd versoepelt het profiel tijdelijk.</p>
+    <div class="rule"></div>
+    <h3>Herschrijvingen en logboeken</h3>
+    <p>Herschrijvingen beantwoorden een naam met een doel naar keuze in plaats van upstream te vragen. De loginstellingen bepalen of query&#x27;s worden bewaard, hoe lang en of client-IP&#x27;s bewaard blijven.</p>
+    <div class="rule"></div>
+    <h3>Prestaties</h3>
+    <p>ECS, Cache Boost en CNAME Flattening veranderen hoe de resolver antwoordt. Laat ze op hun standaardwaarde tenzij je weet waarom je ze nodig hebt.</p>
+    <div class="rule"></div>
+    <h3>Eindpunten</h3>
+    <p>De DNS-over-HTTPS-, DNS-over-TLS- en IPv4- of IPv6-adressen om op een apparaat of router in te stellen, klaar om te kopiëren.</p>
+  </div>
+
+  <h2 class="section">👥 Accounts en profielen</h2>
+  <div class="card">
+    <h3>Meerdere accounts</h3>
+    <p>Elk account bewaart zijn eigen API-sleutel in de iOS-sleutelhanger. Wissel van account in het menu op het dashboard; elk scherm volgt het account en profiel dat je daar kiest.</p>
+    <div class="rule"></div>
+    <h3>Delen</h3>
+    <p>Profielen kun je delen via een uitnodiging. Een editor kan instellingen wijzigen, een kijker mag alleen meekijken. De app verbergt knoppen die je rol niet mag gebruiken.</p>
+    <div class="rule"></div>
+    <h3>Widgets en Opdrachten</h3>
+    <p>De statistieken- en verbindingswidget volgen elk hun eigen profiel. De Opdrachten-actie opent direct een tab, zodat een opdracht in het logboek of de instellingen kan landen.</p>
+  </div>
+
+  <h2 class="section">🔒 Demoprofiel en privacy</h2>
+  <div class="card">
+    <h3>Het demoprofiel</h3>
+    <p>Zonder account maakt de app een demo-account aan, op het apparaat gegenereerd met een vaste seed. Elk scherm wordt bruikbaar en er gaat niets naar buiten.</p>
+    <div class="rule"></div>
+    <h3>Wat het toestel verlaat</h3>
+    <p>Alleen aanvragen naar api.nextdns.io voor je eigen account en naar test.nextdns.io voor de openbare resolvercontrole. Geen analytics, geen crashrapportage, geen advertentie-SDK.</p>
+    <div class="rule"></div>
+    <h3>Je API-sleutel</h3>
+    <p>Hij staat in de sleutelhanger en wordt alleen naar api.nextdns.io gestuurd, in de requestheader. Opnieuw genereren op my.nextdns.io verbreekt de verbinding tot je de nieuwe sleutel toevoegt.</p>
+  </div>
+
+  <h2 class="section">🛠️ Problemen oplossen</h2>
+  <div class="card">
+    <h3>Er laadt niets</h3>
+    <p>Controleer Instellingen en dan Accounts. Is de sleutel op de website opnieuw gegenereerd, verwijder het account en voeg het opnieuw toe met de nieuwe sleutel.</p>
+    <div class="rule"></div>
+    <h3>Het logboek is leeg</h3>
+    <p>Logging staat mogelijk uit voor het profiel, of de bewaartermijn is korter dan de gekozen periode.</p>
+    <div class="rule"></div>
+    <h3>Sommige schakelaars zijn grijs</h3>
+    <p>Je rol op dat profiel is kijker. Alleen de eigenaar kan instellingen wijzigen, mensen uitnodigen of het profiel verwijderen.</p>
+    <div class="rule"></div>
+    <h3>Nog steeds vast</h3>
+    <p>Mail support@jphsystems.io met je iOS-versie, de app-versie en een schermafbeelding van het scherm dat misgaat.</p>
+  </div>
+
+  <div class="contact">
+    <div class="text">
+      <h3>Nog vragen? Mail ons</h3>
+      <p>support@jphsystems.io</p>
+    </div>
+    <a class="button" href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">support@jphsystems.io</a>
+  </div>
+
+  <footer>
+    <span>© 2026 JPHsystems · versie 0.1.0</span>
+    <span><a href="index.html">Ondersteuning</a> · <a href="privacy.html">Privacy</a></span>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var order = ["system", "light", "dark"];
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+    var root = document.documentElement;
+    var button = document.getElementById("themeToggle");
+    var label = document.getElementById("themeLabel");
+    function current() { return localStorage.getItem("dnspilot.theme") || "system"; }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+      label.textContent = labels[mode];
+      localStorage.setItem("dnspilot.theme", mode);
+    }
+    apply(current());
+    button.addEventListener("click", function () {
+      apply(order[(order.indexOf(current()) + 1) % order.length]);
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Pilot — Hilfe</title>
+<meta name="description" content="Ein vollständiger Durchgang durch jeden Bildschirm: was er zeigt, woher die Zahlen kommen und was jeder Schalter ändert.">
+<meta name="theme-color" content="#054E5A">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script>
+  (function () {
+    var stored = localStorage.getItem("dnspilot.theme");
+    if (stored === "light" || stored === "dark") document.documentElement.setAttribute("data-theme", stored);
+  })();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="inner">
+    <img src="icon.png" alt="">
+    <span class="name">DNS Pilot</span>
+    <span class="spacer"></span>
+    <a class="theme-toggle" href="index.html">← Support</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change appearance">
+      <span class="dot"></span><span id="themeLabel">System</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Hilfe</span>
+    <h1>So funktioniert DNS Pilot</h1>
+    <p>Ein vollständiger Durchgang durch jeden Bildschirm: was er zeigt, woher die Zahlen kommen und was jeder Schalter ändert.</p>
+    <nav class="langs"><a href="help.html">EN</a> · <a href="help.nl.html">NL</a> · <a href="help.fr.html">FR</a> · <a href="help.de.html" class=current>DE</a> · <a href="help.zh.html">中文</a></nav>
+  </section>
+  <h2 class="section">ℹ️ Überblick</h2>
+  <div class="card">
+    <h3>Was DNS Pilot macht</h3>
+    <p>DNS Pilot ist die Fernbedienung für dein NextDNS-Konto. Die App nutzt die NextDNS-API mit deinem Schlüssel – alles, was du hier siehst und änderst, ist genau das der NextDNS-Website.</p>
+    <div class="rule"></div>
+    <h3>Kein Konto, kein Abo</h3>
+    <p>Es gibt keine Anmeldung bei uns und nichts zu kaufen. Das einzige Konto ist dein NextDNS-Konto – dank des Demo-Profils funktioniert jeder Bildschirm auch ohne.</p>
+  </div>
+
+  <h2 class="section">🔑 Erste Schritte</h2>
+  <div class="card">
+    <h3>Konto hinzufügen</h3>
+    <p>Öffne Einstellungen, dann Konten und dann Konto hinzufügen. Melde dich auf my.nextdns.io an, klicke auf deine E-Mail-Adresse, öffne Konto und kopiere den Schlüssel aus dem Abschnitt API am Seitenende. Füge ihn in der App ein und sichere.</p>
+    <div class="rule"></div>
+    <h3>Profil wählen</h3>
+    <p>Das Menü oben im Dashboard listet alle Profile des Kontos. Alles in der App gilt für das dort gewählte Profil, auch die Widgets.</p>
+  </div>
+
+  <h2 class="section">📊 Das Dashboard</h2>
+  <div class="card">
+    <h3>Abfragen, blockiert und erlaubt</h3>
+    <p>Abfragen zeigt, wie viele DNS-Anfragen das Profil im Zeitraum beantwortet hat. Blockiert und Erlaubt teilen diese Zahl in abgewiesen und durchgelassen.</p>
+    <div class="rule"></div>
+    <h3>Verschlüsseltes DNS und DNSSEC</h3>
+    <p>Verschlüsseltes DNS ist der Anteil der Anfragen über DNS-over-HTTPS oder DNS-over-TLS/QUIC. DNSSEC ist der Anteil der kryptografisch geprüften Antworten.</p>
+    <div class="rule"></div>
+    <h3>Das Diagramm</h3>
+    <p>Es zeigt die Abfragereihe für den gewählten Zeitraum. Tippe auf die Zeitraum-Auswahl, um zwischen letzter Stunde, Tag, Woche, Monat oder drei Monaten zu wechseln und den Diagrammtyp zu ändern.</p>
+    <div class="rule"></div>
+    <h3>Die Aufschlüsselungen</h3>
+    <p>Tippe auf eine Karte, um die ganze Liste hinter der Zahl zu sehen: Domains, Sperrgründe, Geräte, IPs, Ziele, Länder oder Abfragetypen – jeweils mit Anteil und Anzahl.</p>
+  </div>
+
+  <h2 class="section">📡 Verbindungsstatus</h2>
+  <div class="card">
+    <h3>Was die Karte prüft</h3>
+    <p>Die App fragt test.nextdns.io, welchen Resolver dieses Gerät wirklich nutzt, und meldet, ob das dein Profil ist. Die Prüfung aktualisiert sich etwa jede Minute – also ein Schnappschuss.</p>
+    <div class="rule"></div>
+    <h3>Es meldet „nicht geschützt“</h3>
+    <p>Das Gerät nutzt einen anderen DNS-Server. Trage die Endpunkte deines Profils ein oder installiere die NextDNS-Konfiguration und tippe dann erneut auf die Karte.</p>
+  </div>
+
+  <h2 class="section">📋 Das Abfrageprotokoll</h2>
+  <div class="card">
+    <h3>Das Protokoll lesen</h3>
+    <p>Jede Zeile ist eine DNS-Anfrage: Status, Domain, Gerät, Protokoll und Zeit. Live-Protokoll aktualisiert sich im eingestellten Intervall.</p>
+    <div class="rule"></div>
+    <h3>Filtern</h3>
+    <p>Filtere nach Status, um nur blockierte oder nur erlaubte Anfragen zu sehen, oder nach Gerät, um einen Client zu isolieren. Das Suchfeld filtert Domains beim Tippen.</p>
+    <div class="rule"></div>
+    <h3>Anfragedetails</h3>
+    <p>Tippe auf eine Anfrage für den genauen Namen, den Record-Typ, die Antwort, das Gerät und jeden Grund, den der Filter angewendet hat.</p>
+    <div class="rule"></div>
+    <h3>Regeln mit einem Tipp</h3>
+    <p>Aus einer Anfrage heraus kannst du die Domain erlauben oder blockieren. Die App schreibt sie sofort in die Erlaubnis- bzw. Sperrliste des Profils; die nächste Anfrage folgt der Regel.</p>
+  </div>
+
+  <h2 class="section">🎛️ Einstellungen</h2>
+  <div class="card">
+    <h3>Sicherheit</h3>
+    <p>Threat Intelligence Feeds, Google Safe Browsing und die Härtungsoptionen (Cryptojacking, DNS-Rebinding, IDN-Homographen, Typosquatting, DGA, neue Domains, dynamisches DNS) blockieren Missbrauchsmuster vor der Auflösung.</p>
+    <div class="rule"></div>
+    <h3>Datenschutz</h3>
+    <p>Blocklisten wie OISD, AdGuard und EasyList, Schutz vor System-Tracking der Hersteller sowie deine eigenen Erlaubnis- und Sperrlisten. Deine Listen haben immer Vorrang.</p>
+    <div class="rule"></div>
+    <h3>Kindersicherung</h3>
+    <p>Kategoriefilter blockieren ganze Site-Gruppen, SafeSearch erzwingt sichere Ergebnisse, der YouTube-Restricted-Modus filtert Videos, Block Bypass verhindert das Umgehen des Filters und die Freizeitzeit lockert das Profil zeitweise.</p>
+    <div class="rule"></div>
+    <h3>Umschreibungen und Protokolle</h3>
+    <p>Umschreibungen beantworten einen Namen mit einem gewählten Ziel, statt upstream zu fragen. Die Protokoll-Einstellungen bestimmen, ob Abfragen gespeichert werden, wie lange und ob Client-IPs bleiben.</p>
+    <div class="rule"></div>
+    <h3>Leistung</h3>
+    <p>ECS, Cache Boost und CNAME Flattening ändern, wie der Resolver antwortet. Lass sie auf der Standardeinstellung, wenn du nicht genau weißt, wozu du sie brauchst.</p>
+    <div class="rule"></div>
+    <h3>Endpunkte</h3>
+    <p>Die DNS-over-HTTPS-, DNS-over-TLS- und IPv4- bzw. IPv6-Adressen für Gerät oder Router, fertig zum Kopieren.</p>
+  </div>
+
+  <h2 class="section">👥 Konten und Profile</h2>
+  <div class="card">
+    <h3>Mehrere Konten</h3>
+    <p>Jedes Konto speichert seinen eigenen API-Schlüssel im iOS-Schlüsselbund. Wechsle das Konto im Menü des Dashboards; jeder Bildschirm folgt der Auswahl.</p>
+    <div class="rule"></div>
+    <h3>Freigabe</h3>
+    <p>Profile lassen sich per Einladung teilen. Ein Bearbeiter ändert Einstellungen, ein Betrachter schaut nur zu. Die App blendet aus, was deine Rolle nicht darf.</p>
+    <div class="rule"></div>
+    <h3>Widgets und Kurzbefehle</h3>
+    <p>Statistik- und Verbindungs-Widget folgen jeweils einem eigenen Profil. Die Kurzbefehle-Aktion öffnet direkt einen Tab, sodass ein Kurzbefehl im Protokoll oder den Einstellungen landet.</p>
+  </div>
+
+  <h2 class="section">🔒 Demo-Profil und Datenschutz</h2>
+  <div class="card">
+    <h3>Das Demo-Profil</h3>
+    <p>Ohne Konto legt die App ein Demo-Konto an, auf dem Gerät mit festem Seed erzeugt. Jeder Bildschirm wird nutzbar und nichts verlässt das Gerät.</p>
+    <div class="rule"></div>
+    <h3>Was das Gerät verlässt</h3>
+    <p>Nur Anfragen an api.nextdns.io für dein Konto und an test.nextdns.io für die öffentliche Resolver-Prüfung. Keine Analyse, keine Absturzberichte, kein Werbe-SDK.</p>
+    <div class="rule"></div>
+    <h3>Dein API-Schlüssel</h3>
+    <p>Er liegt im Schlüsselbund und geht nur an api.nextdns.io, im Request-Header. Neu erzeugen auf my.nextdns.io trennt die App, bis du den neuen Schlüssel einträgst.</p>
+  </div>
+
+  <h2 class="section">🛠️ Fehlerbehebung</h2>
+  <div class="card">
+    <h3>Nichts lädt</h3>
+    <p>Prüfe Einstellungen und dann Konten. Wurde der Schlüssel auf der Website neu erzeugt, entferne das Konto und füge es mit dem neuen Schlüssel erneut hinzu.</p>
+    <div class="rule"></div>
+    <h3>Das Protokoll ist leer</h3>
+    <p>Protokollierung ist evtl. aus, oder die Aufbewahrung ist kürzer als der gewählte Zeitraum.</p>
+    <div class="rule"></div>
+    <h3>Einige Schalter sind ausgegraut</h3>
+    <p>Deine Rolle in diesem Profil ist Betrachter. Nur der Eigentümer kann Einstellungen ändern, Leute einladen oder das Profil löschen.</p>
+    <div class="rule"></div>
+    <h3>Weiterhin hängend</h3>
+    <p>Schreib an support@jphsystems.io mit iOS-Version, App-Version und einem Screenshot des betroffenen Bildschirms.</p>
+  </div>
+
+  <div class="contact">
+    <div class="text">
+      <h3>Weiterhin hängend? Schreib uns</h3>
+      <p>support@jphsystems.io</p>
+    </div>
+    <a class="button" href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">support@jphsystems.io</a>
+  </div>
+
+  <footer>
+    <span>© 2026 JPHsystems · Version 0.1.0</span>
+    <span><a href="index.html">Support</a> · <a href="privacy.html">Datenschutz</a></span>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var order = ["system", "light", "dark"];
+    var labels = { system: "System", light: "Light", dark: "Dark" };
+    var root = document.documentElement;
+    var button = document.getElementById("themeToggle");
+    var label = document.getElementById("themeLabel");
+    function current() { return localStorage.getItem("dnspilot.theme") || "system"; }
+    function apply(mode) {
+      if (mode === "system") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+      label.textContent = labels[mode];
+      localStorage.setItem("dnspilot.theme", mode);
+    }
+    apply(current());
+    button.addEventListener("click", function () {
+      apply(order[(order.indexOf(current()) + 1) % order.length]);
+    });
+  })();
+</script>
+
+</body>
+</html>

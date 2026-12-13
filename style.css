@@ -135,6 +135,15 @@ header.bar .spacer { flex: 1; }
 .card li:last-child { margin-bottom: 0; }
 .card strong { color: var(--text); }
 .card .button { margin-top: 14px; }
+.card .rule { height: 1px; background: var(--border); margin: 16px 0; }
+
+.langs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; font-size: 13.5px; }
+.langs a {
+  padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
+}
+.langs a.current { background: var(--tint); color: var(--tint-contrast); border-color: var(--tint); font-weight: 600; }
+.langs a:hover { text-decoration: none; border-color: var(--tint); }
 .card .icon { font-size: 20px; margin-bottom: 8px; display: block; }
 
 h2.section {
