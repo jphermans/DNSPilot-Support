@@ -92,7 +92,10 @@
     <p>L&#x27;appareil utilise un autre serveur DNS. Configurez les points de terminaison de votre profil, ou installez la configuration NextDNS, puis touchez la carte pour revérifier.</p>
     <div class="rule"></div>
     <h3>Alerte quand cet appareil quitte NextDNS</h3>
-    <p>L&#x27;app peut vous prévenir quand cet appareil ne résout plus via NextDNS. Activez l&#x27;interrupteur Alerte quand cet appareil quitte NextDNS : l&#x27;app vérifie le résolveur pendant qu&#x27;elle est ouverte et à nouveau depuis le rafraîchissement en arrière-plan, si bien que l&#x27;alerte peut vous parvenir alors que l&#x27;app est fermée. C&#x27;est une alerte locale, sur cet appareil uniquement, qui se déclenche une fois par incident. L&#x27;interrupteur est désactivé par défaut ; l&#x27;activer demande l&#x27;autorisation des notifications, et si vous la refusez l&#x27;interrupteur revient à désactivé. L&#x27;alerte ne fonctionne qu&#x27;avec un vrai compte, car le profil de démonstration simule une connexion qui fonctionne.</p>
+    <p>L&#x27;app peut vous prévenir quand cet appareil ne résout plus via NextDNS. Activez l&#x27;interrupteur Alerte quand cet appareil quitte NextDNS : l&#x27;app vérifie le résolveur pendant qu&#x27;elle est ouverte et à nouveau depuis le rafraîchissement en arrière-plan, si bien que l&#x27;alerte peut vous parvenir alors que l&#x27;app est fermée. C&#x27;est une alerte locale, sur cet appareil uniquement, qui reste jusqu&#x27;à ce que cet appareil utilise à nouveau votre profil. L&#x27;interrupteur est désactivé par défaut ; l&#x27;activer demande l&#x27;autorisation des notifications, et si vous la refusez l&#x27;interrupteur revient à désactivé. L&#x27;alerte ne fonctionne qu&#x27;avec un vrai compte, car le profil de démonstration simule une connexion qui fonctionne.</p>
+    <div class="rule"></div>
+    <h3>Dynamic Island</h3>
+    <p>Activez « Afficher la connexion dans le Dynamic Island » dans Réglages et l&#x27;app affiche un bouclier avec le nom du profil dans le Dynamic Island et sur l&#x27;écran verrouillé. Le bouclier est vert tant que cet appareil résout via le profil sélectionné et devient rouge lorsqu&#x27;il cesse de le faire. Il suit le profil sélectionné et se met à jour à chaque vérification. L&#x27;interrupteur est désactivé par défaut et demande que les activités en direct soient autorisées pour DNS Pilot dans les réglages système.</p>
   </div>
 
   <h2 class="section">Le journal des requêtes</h2>
@@ -216,7 +219,7 @@
         <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
       </nav>
     </div>
-    <p class="legal">© 2026 JPHsystems · version 0.1.9 · non affilié à NextDNS</p>
+    <p class="legal">© 2026 JPHsystems · version 0.2.0 · non affilié à NextDNS</p>
   </footer>
 
 </main>

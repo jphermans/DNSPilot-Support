@@ -92,7 +92,10 @@
     <p>The device is resolving through another DNS server. Configure it with the endpoints of your profile, or install the NextDNS configuration, then tap the card to check again.</p>
     <div class="rule"></div>
     <h3>Alert when this device leaves NextDNS</h3>
-    <p>The app can warn you when this device stops resolving through NextDNS. Turn on the switch named Alert when this device leaves NextDNS and the app checks the resolver while the app is open and again from the background refresh, so the alert can reach you while the app is closed. It is a local alert on this device only and it comes once per outage. The switch is off by default; turning it on asks for permission to send notifications, and if you refuse that permission the switch falls back to off. The alert only works with a real account, because the demo profile simulates a working connection.</p>
+    <p>The app can warn you when this device stops resolving through NextDNS. Turn on the switch named Alert when this device leaves NextDNS and the app checks the resolver while the app is open and again from the background refresh, so the alert can reach you while the app is closed. It is a local alert on this device only and it stays until this device is using your profile again. The switch is off by default; turning it on asks for permission to send notifications, and if you refuse that permission the switch falls back to off. The alert only works with a real account, because the demo profile simulates a working connection.</p>
+    <div class="rule"></div>
+    <h3>Dynamic Island</h3>
+    <p>Turn on Show the connection in the Dynamic Island in Settings and the app shows a shield with the profile name in the Dynamic Island and on the Lock Screen. The shield is green while this device resolves through the selected profile and red when it stops. It follows the selected profile and updates at every check. The switch is off by default and needs Live Activities allowed for DNS Pilot in the system Settings.</p>
   </div>
 
   <h2 class="section">The query log</h2>
@@ -216,7 +219,7 @@
         <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
       </nav>
     </div>
-    <p class="legal">© 2026 JPHsystems · version 0.1.9 · not affiliated with NextDNS</p>
+    <p class="legal">© 2026 JPHsystems · version 0.2.0 · not affiliated with NextDNS</p>
   </footer>
 
 </main>
