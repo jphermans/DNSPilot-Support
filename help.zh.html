@@ -17,25 +17,32 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="bar">
   <div class="inner">
-    <img src="icon.png" alt="">
-    <span class="name">DNS Pilot</span>
+    <a class="brand" href="index.html"><img src="icon.png" alt=""><span class="name">DNS Pilot</span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">支持</a>
+      <a href="help.html" aria-current="page">帮助</a>
+      <a href="privacy.html">隐私</a>
+      <a href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">联系我们</a>
+      <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
+    </nav>
     <span class="spacer"></span>
-    <a class="theme-toggle" href="index.html">← 支持</a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change appearance">
       <span class="dot"></span><span id="themeLabel">System</span>
     </button>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
   <section class="hero">
     <span class="kicker">帮助</span>
     <h1>DNS Pilot 如何工作</h1>
     <p>完整说明 App 的每个界面：显示什么、数字从哪里来，以及每个开关会改变什么。</p>
-    <nav class="langs"><a href="help.html">EN</a> · <a href="help.nl.html">NL</a> · <a href="help.fr.html">FR</a> · <a href="help.de.html">DE</a> · <a href="help.zh.html" class=current>中文</a></nav>
+    <nav class="langs"><a href="help.html">EN</a> <a href="help.nl.html">NL</a> <a href="help.fr.html">FR</a> <a href="help.de.html">DE</a> <a href="help.zh.html" class=current>中文</a></nav>
   </section>
   <h2 class="section">ℹ️ 概览</h2>
   <div class="card">
@@ -164,7 +171,7 @@
 
   <footer>
     <span>© 2026 JPHsystems · 版本 0.1.0</span>
-    <span><a href="index.html">支持</a> · <a href="privacy.html">隐私</a></span>
+    <span><a href="index.html">支持</a> <a href="privacy.html">隐私</a></span>
   </footer>
 
 </main>

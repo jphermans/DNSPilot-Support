@@ -17,25 +17,32 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="bar">
   <div class="inner">
-    <img src="icon.png" alt="">
-    <span class="name">DNS Pilot</span>
+    <a class="brand" href="index.html"><img src="icon.png" alt=""><span class="name">DNS Pilot</span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">Support</a>
+      <a href="help.html" aria-current="page">Hilfe</a>
+      <a href="privacy.html">Datenschutz</a>
+      <a href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">Kontakt</a>
+      <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
+    </nav>
     <span class="spacer"></span>
-    <a class="theme-toggle" href="index.html">← Support</a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change appearance">
       <span class="dot"></span><span id="themeLabel">System</span>
     </button>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
   <section class="hero">
     <span class="kicker">Hilfe</span>
     <h1>So funktioniert DNS Pilot</h1>
     <p>Ein vollständiger Durchgang durch jeden Bildschirm: was er zeigt, woher die Zahlen kommen und was jeder Schalter ändert.</p>
-    <nav class="langs"><a href="help.html">EN</a> · <a href="help.nl.html">NL</a> · <a href="help.fr.html">FR</a> · <a href="help.de.html" class=current>DE</a> · <a href="help.zh.html">中文</a></nav>
+    <nav class="langs"><a href="help.html">EN</a> <a href="help.nl.html">NL</a> <a href="help.fr.html">FR</a> <a href="help.de.html" class=current>DE</a> <a href="help.zh.html">中文</a></nav>
   </section>
   <h2 class="section">ℹ️ Überblick</h2>
   <div class="card">
@@ -164,7 +171,7 @@
 
   <footer>
     <span>© 2026 JPHsystems · Version 0.1.0</span>
-    <span><a href="index.html">Support</a> · <a href="privacy.html">Datenschutz</a></span>
+    <span><a href="index.html">Support</a> <a href="privacy.html">Datenschutz</a></span>
   </footer>
 
 </main>
