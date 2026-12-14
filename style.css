@@ -116,7 +116,7 @@ header.bar .inner {
   max-width: 1000px;
   margin: 0 auto;
   padding: 0 24px;
-  min-height: 58px;
+  min-height: 68px;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -125,15 +125,15 @@ header.bar .inner {
 header.bar .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   color: var(--text);
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 header.bar .brand:hover { text-decoration: none; }
-header.bar .brand img { width: 24px; height: 24px; border-radius: 6px; }
+header.bar .brand img { width: 38px; height: 38px; border-radius: 10px; }
 
 header.bar .spacer { flex: 1; }
 
@@ -502,8 +502,10 @@ footer .legal { margin-top: 20px; font-size: 12px; line-height: 1.55; }
   header.bar .inner {
     flex-wrap: wrap;
     gap: 10px 16px;
-    padding: 10px 20px 6px;
+    padding: 12px 20px 6px;
   }
+  header.bar .brand { font-size: 19px; }
+  header.bar .brand img { width: 40px; height: 40px; border-radius: 11px; }
   header.bar .spacer { display: none; }
   .theme-toggle { margin-left: auto; }
   .menu {
