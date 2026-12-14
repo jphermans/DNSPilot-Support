@@ -21,17 +21,20 @@
 
 <header class="bar">
   <div class="inner">
-    <a class="brand" href="index.html"><img src="icon.png" alt=""><span class="name">DNS Pilot</span></a>
+    <a class="brand" href="index.html"><img src="icon.png" alt=""><span>DNS Pilot</span></a>
     <nav class="menu" aria-label="Main">
       <a href="index.html">Support</a>
       <a href="help.html" aria-current="page">Hulp</a>
       <a href="privacy.html">Privacy</a>
-      <a href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">Contact</a>
-      <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
+      <a class="contact" href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">Contact</a>
     </nav>
     <span class="spacer"></span>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Change appearance">
-      <span class="dot"></span><span id="themeLabel">System</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.4"/>
+        <path d="M12 3.6a8.4 8.4 0 0 0 0 16.8z" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="label" id="themeLabel">System</span>
     </button>
   </div>
 </header>
@@ -42,9 +45,9 @@
     <span class="kicker">Help</span>
     <h1>Hoe DNS Pilot werkt</h1>
     <p>Een volledige uitleg van elk scherm in de app: wat het toont, waar de cijfers vandaan komen en wat elke schakelaar verandert.</p>
-    <nav class="langs"><a href="help.html">EN</a> <a href="help.nl.html" class=current>NL</a> <a href="help.fr.html">FR</a> <a href="help.de.html">DE</a> <a href="help.zh.html">中文</a></nav>
+    <nav class="langs"><a href="help.html">EN</a> <a href="help.nl.html" class="current">NL</a> <a href="help.fr.html">FR</a> <a href="help.de.html">DE</a> <a href="help.zh.html">中文</a></nav>
   </section>
-  <h2 class="section">ℹ️ Overzicht</h2>
+  <h2 class="section">Overzicht</h2>
   <div class="card">
     <h3>Wat DNS Pilot doet</h3>
     <p>DNS Pilot is de afstandsbediening voor je NextDNS-account. De app werkt via de NextDNS-API met je eigen API-sleutel, dus alles wat je hier ziet en wijzigt, is precies wat de NextDNS-website toont.</p>
@@ -53,7 +56,7 @@
     <p>Er is geen aanmelding bij ons en niets te kopen. Het enige account is je NextDNS-account, en dankzij het demoprofiel werkt elk scherm ook zonder.</p>
   </div>
 
-  <h2 class="section">🔑 Aan de slag</h2>
+  <h2 class="section">Aan de slag</h2>
   <div class="card">
     <h3>Account toevoegen</h3>
     <p>Open Instellingen, dan Accounts en dan Account toevoegen. Meld je aan op my.nextdns.io, klik op je e-mailadres, open Account en kopieer de sleutel uit de sectie API onderaan de pagina. Plak hem in de app en bewaar.</p>
@@ -62,7 +65,7 @@
     <p>Het menu boven aan het dashboard toont elk profiel van het account. Alles in de app geldt voor het profiel dat je daar kiest, ook de widgets.</p>
   </div>
 
-  <h2 class="section">📊 Het dashboard</h2>
+  <h2 class="section">Het dashboard</h2>
   <div class="card">
     <h3>Query&#x27;s, geblokkeerd en toegestaan</h3>
     <p>Query&#x27;s is het aantal DNS-aanvragen dat het profiel in de gekozen periode beantwoordde. Geblokkeerd en Toegestaan splitsen dat aantal in wat de filter weigerde en doorliet.</p>
@@ -77,7 +80,7 @@
     <p>Tik op een kaart voor de volledige lijst achter het getal: domeinen, blokkeerredenen, apparaten, IP&#x27;s, bestemmingen, landen of querytypen, elk met aandeel en aantal.</p>
   </div>
 
-  <h2 class="section">📡 Verbindingsstatus</h2>
+  <h2 class="section">Verbindingsstatus</h2>
   <div class="card">
     <h3>Wat de kaart controleert</h3>
     <p>De app vraagt aan test.nextdns.io welke resolver dit apparaat echt gebruikt en meldt of dat je profiel is. De controle vernieuwt ongeveer elke minuut, dus het is een momentopname.</p>
@@ -86,7 +89,7 @@
     <p>Het apparaat gebruikt een andere DNS-server. Stel de eindpunten van je profiel in of installeer de NextDNS-configuratie en tik daarna op de kaart om opnieuw te testen.</p>
   </div>
 
-  <h2 class="section">📋 Het querylogboek</h2>
+  <h2 class="section">Het querylogboek</h2>
   <div class="card">
     <h3>Het logboek lezen</h3>
     <p>Elke rij is één DNS-aanvraag: status, domein, apparaat, protocol en tijd. Live log vernieuwt zichzelf terwijl het open is, met het interval uit Voorkeuren.</p>
@@ -101,7 +104,7 @@
     <p>Vanuit een aanvraag kun je het domein toestaan of blokkeren. De app schrijft het meteen naar de toelatings- of blokkeerlijst van het huidige profiel; de volgende query volgt de nieuwe regel.</p>
   </div>
 
-  <h2 class="section">🎛️ Instellingen</h2>
+  <h2 class="section">Instellingen</h2>
   <div class="card">
     <h3>Beveiliging</h3>
     <p>Threat Intelligence Feeds, Google Safe Browsing en de beveiligingsopties (cryptojacking, DNS-rebinding, IDN-homografen, typosquatting, DGA, nieuwe domeinen, dynamische DNS) blokkeren misbruikpatronen voordat ze uitpakken.</p>
@@ -122,7 +125,7 @@
     <p>De DNS-over-HTTPS-, DNS-over-TLS- en IPv4- of IPv6-adressen om op een apparaat of router in te stellen, klaar om te kopiëren.</p>
   </div>
 
-  <h2 class="section">👥 Accounts en profielen</h2>
+  <h2 class="section">Accounts en profielen</h2>
   <div class="card">
     <h3>Meerdere accounts</h3>
     <p>Elk account bewaart zijn eigen API-sleutel in de iOS-sleutelhanger. Wissel van account in het menu op het dashboard; elk scherm volgt het account en profiel dat je daar kiest.</p>
@@ -134,7 +137,7 @@
     <p>De statistieken- en verbindingswidget volgen elk hun eigen profiel. De Opdrachten-actie opent direct een tab, zodat een opdracht in het logboek of de instellingen kan landen.</p>
   </div>
 
-  <h2 class="section">🔒 Demoprofiel en privacy</h2>
+  <h2 class="section">Demoprofiel en privacy</h2>
   <div class="card">
     <h3>Het demoprofiel</h3>
     <p>Zonder account maakt de app een demo-account aan, op het apparaat gegenereerd met een vaste seed. Elk scherm wordt bruikbaar en er gaat niets naar buiten.</p>
@@ -146,7 +149,7 @@
     <p>Hij staat in de sleutelhanger en wordt alleen naar api.nextdns.io gestuurd, in de requestheader. Opnieuw genereren op my.nextdns.io verbreekt de verbinding tot je de nieuwe sleutel toevoegt.</p>
   </div>
 
-  <h2 class="section">🛠️ Problemen oplossen</h2>
+  <h2 class="section">Problemen oplossen</h2>
   <div class="card">
     <h3>Er laadt niets</h3>
     <p>Controleer Instellingen en dan Accounts. Is de sleutel op de website opnieuw gegenereerd, verwijder het account en voeg het opnieuw toe met de nieuwe sleutel.</p>
@@ -170,8 +173,20 @@
   </div>
 
   <footer>
-    <span>© 2026 JPHsystems · versie 0.1.0</span>
-    <span><a href="index.html">Ondersteuning</a> <a href="privacy.html">Privacy</a></span>
+    <div class="cols">
+      <div class="who">
+        <strong>DNS Pilot</strong>
+        Een NextDNS-client voor iPhone en iPad, gemaakt door JPHsystems in België.
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html">Support</a>
+        <a href="help.html">Hulp</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:support@jphsystems.io?subject=DNS%20Pilot%20support">Contact</a>
+        <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="legal">© 2026 JPHsystems · versie 0.1.3 · niet verbonden aan NextDNS</p>
   </footer>
 
 </main>
