@@ -66,6 +66,12 @@
       <p>The numbers your widgets show are kept in a shared container on the device, so the
          widget can render without waking the app.</p>
     </div>
+    <div class="card">
+      <h3>Offline copy</h3>
+      <p>The dashboard, the list of profiles and the last 200 rows of the log are cached on the
+         device, so the app opens and works without a network. The app shows you when the data on
+         screen was saved.</p>
+    </div>
   </div>
 
   <h2 class="section">Network</h2>
@@ -75,7 +81,8 @@
       <p><strong>api.nextdns.io</strong> — your profiles, analytics, logs and settings, signed with
          your own API key.</p>
       <p><strong>test.nextdns.io</strong> — a public endpoint that reports which resolver answered.
-         It is used only for the connection card and sends nothing about you.</p>
+         It is used for the connection card and for the background check behind the alert, and it
+         sends nothing about you.</p>
       <p><strong>icons.duckduckgo.com</strong> — optional favicons in domain lists. Turn them off in
          Settings → Preferences → Show Favicons.</p>
     </div>
@@ -86,6 +93,17 @@
     <div class="body">
       <p>No. There is no server component, no telemetry and no account with us. If you mail
          support, only what you choose to write is sent.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>What runs in the background?</summary>
+    <div class="body">
+      <p>With a real account, the app refreshes the dashboard cache and the widgets roughly every
+         15 minutes while it is closed, and it checks the resolver as part of that refresh. If you
+         switch on the alert that warns you when this device leaves NextDNS, the app shows that
+         warning as a notification on this device. The notification is generated on the device and
+         is not sent anywhere else.</p>
     </div>
   </details>
 
@@ -118,7 +136,7 @@
     <div class="cols">
       <div class="who">
         <strong>DNS Pilot</strong>
-        A NextDNS client for iPhone and iPad, built by JPHsystems in Belgium.
+        A NextDNS client for iPhone and iPad, built by JPHsystems 🇧🇪 in Belgium.
       </div>
       <nav aria-label="Footer">
         <a href="index.html">Support</a>

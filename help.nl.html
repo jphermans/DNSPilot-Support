@@ -54,6 +54,9 @@
     <div class="rule"></div>
     <h3>Geen account, geen abonnement</h3>
     <p>Er is geen aanmelding bij ons en niets te kopen. Het enige account is je NextDNS-account, en dankzij het demoprofiel werkt elk scherm ook zonder.</p>
+    <div class="rule"></div>
+    <h3>Eerste start</h3>
+    <p>Bij de eerste start toont de app een korte introductie die uitlegt wat DNS Pilot doet en wijst je naar het demoprofiel, zodat je rond kunt kijken voordat je je eigen account toevoegt.</p>
   </div>
 
   <h2 class="section">Aan de slag</h2>
@@ -83,10 +86,13 @@
   <h2 class="section">Verbindingsstatus</h2>
   <div class="card">
     <h3>Wat de kaart controleert</h3>
-    <p>De app vraagt aan test.nextdns.io welke resolver dit apparaat echt gebruikt en meldt of dat je profiel is. De controle vernieuwt ongeveer elke minuut, dus het is een momentopname.</p>
+    <p>De app vraagt aan test.nextdns.io welke resolver dit apparaat echt gebruikt en meldt of dat je profiel is. De controle vernieuwt zich ongeveer elke minuut, zonder dat je hoeft te tikken, dus het is een momentopname.</p>
     <div class="rule"></div>
     <h3>Het meldt &#x27;niet beschermd&#x27;</h3>
     <p>Het apparaat gebruikt een andere DNS-server. Stel de eindpunten van je profiel in of installeer de NextDNS-configuratie en tik daarna op de kaart om opnieuw te testen.</p>
+    <div class="rule"></div>
+    <h3>Melding wanneer dit apparaat NextDNS verlaat</h3>
+    <p>De app kan je waarschuwen wanneer dit apparaat stopt met oplossen via NextDNS. Zet de schakelaar Melding wanneer dit apparaat NextDNS verlaat aan; de app controleert de resolver terwijl de app open is en nogmaals vanuit de achtergrondverversing, zodat de melding je kan bereiken terwijl de app gesloten is. Het is een lokale melding op dit toestel en komt één keer per storing. De schakelaar staat standaard uit; aanzetten vraagt om toestemming voor meldingen, en bij geweigerde toestemming valt de schakelaar terug op uit. De melding werkt alleen met een echt account, want het demoprofiel simuleert een werkende verbinding.</p>
   </div>
 
   <h2 class="section">Het querylogboek</h2>
@@ -102,6 +108,12 @@
     <div class="rule"></div>
     <h3>Regels met één tik</h3>
     <p>Vanuit een aanvraag kun je het domein toestaan of blokkeren. De app schrijft het meteen naar de toelatings- of blokkeerlijst van het huidige profiel; de volgende query volgt de nieuwe regel.</p>
+    <div class="rule"></div>
+    <h3>Een hele site blokkeren</h3>
+    <p>Vanuit een aanvraag kun je ook het rootdomein blokkeren. Daarmee blokkeer je de site en al haar subdomeinen, niet alleen de ene host in het logboek. Dezelfde handeling vind je op de kaart Root Domains in het dashboard.</p>
+    <div class="rule"></div>
+    <h3>Meerdere aanvragen tegelijk</h3>
+    <p>Selecteer meerdere aanvragen in het logboek om ze samen te bewerken: kopieer hun domeinen, voeg ze toe aan de blokkeerlijst of de toelatingslijst, of blokkeer hun rootdomeinen in één keer. Je kunt de lijst die je ziet ook exporteren naar CSV.</p>
   </div>
 
   <h2 class="section">Instellingen</h2>
@@ -135,6 +147,15 @@
     <div class="rule"></div>
     <h3>Widgets en Opdrachten</h3>
     <p>De statistieken- en verbindingswidget volgen elk hun eigen profiel. De Opdrachten-actie opent direct een tab, zodat een opdracht in het logboek of de instellingen kan landen.</p>
+    <div class="rule"></div>
+    <h3>Diepe links</h3>
+    <p>Opdrachten en widgets kunnen met een diepe link een specifieke plek in de app openen:</p>
+    <ul>
+      <li>dnspilot://tab/logs en dnspilot://tab/settings openen een tab.</li>
+      <li>dnspilot://profile/&lt;id&gt; opent een profiel.</li>
+      <li>dnspilot://logs?status=&amp;q= opent het logboek met een filter op de status en een zoekterm.</li>
+      <li>dnspilot://settings/&lt;route&gt; opent een onderdeel van de instellingen.</li>
+    </ul>
   </div>
 
   <h2 class="section">Demoprofiel en privacy</h2>
@@ -143,10 +164,19 @@
     <p>Zonder account maakt de app een demo-account aan, op het apparaat gegenereerd met een vaste seed. Elk scherm wordt bruikbaar en er gaat niets naar buiten.</p>
     <div class="rule"></div>
     <h3>Wat het toestel verlaat</h3>
-    <p>Alleen aanvragen naar api.nextdns.io voor je eigen account en naar test.nextdns.io voor de openbare resolvercontrole. Geen analytics, geen crashrapportage, geen advertentie-SDK.</p>
+    <p>Alleen aanvragen naar api.nextdns.io voor je eigen account en naar test.nextdns.io voor de openbare resolvercontrole, die ook op de achtergrond draait. Geen analytics, geen crashrapportage, geen advertentie-SDK.</p>
     <div class="rule"></div>
     <h3>Je API-sleutel</h3>
     <p>Hij staat in de sleutelhanger en wordt alleen naar api.nextdns.io gestuurd, in de requestheader. Opnieuw genereren op my.nextdns.io verbreekt de verbinding tot je de nieuwe sleutel toevoegt.</p>
+  </div>
+
+  <h2 class="section">Offline en achtergrondverversing</h2>
+  <div class="card">
+    <h3>Werken zonder netwerk</h3>
+    <p>Het dashboard, de profiellijst en de laatste 200 rijen van het logboek blijven op het toestel staan, zodat de app ook zonder netwerk opent en werkt. De app toont wanneer de gegevens op het scherm zijn opgeslagen.</p>
+    <div class="rule"></div>
+    <h3>Vernieuwen op de achtergrond</h3>
+    <p>Met een echt account ververst de app de dashboardcache en de widgets ongeveer elke 15 minuten terwijl de app gesloten is. Die verversing doet ook de resolvercontrole voor de melding.</p>
   </div>
 
   <h2 class="section">Problemen oplossen</h2>
@@ -176,7 +206,7 @@
     <div class="cols">
       <div class="who">
         <strong>DNS Pilot</strong>
-        Een NextDNS-client voor iPhone en iPad, gemaakt door JPHsystems in België.
+        Een NextDNS-client voor iPhone en iPad, gemaakt door JPHsystems 🇧🇪 in België.
       </div>
       <nav aria-label="Footer">
         <a href="index.html">Support</a>
@@ -186,7 +216,7 @@
         <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
       </nav>
     </div>
-    <p class="legal">© 2026 JPHsystems · versie 0.1.3 · niet verbonden aan NextDNS</p>
+    <p class="legal">© 2026 JPHsystems · versie 0.1.9 · niet verbonden aan NextDNS</p>
   </footer>
 
 </main>

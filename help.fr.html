@@ -54,6 +54,9 @@
     <div class="rule"></div>
     <h3>Pas de compte, pas d&#x27;abonnement</h3>
     <p>Aucune connexion chez nous et rien à acheter. Le seul compte est votre compte NextDNS, et grâce au profil de démonstration chaque écran fonctionne même sans.</p>
+    <div class="rule"></div>
+    <h3>Au premier lancement</h3>
+    <p>Au premier lancement, l&#x27;app affiche une courte introduction qui explique ce que fait DNS Pilot et vous oriente vers le profil de démonstration, pour explorer l&#x27;app avant d&#x27;ajouter votre propre compte.</p>
   </div>
 
   <h2 class="section">Premiers pas</h2>
@@ -83,10 +86,13 @@
   <h2 class="section">État de la connexion</h2>
   <div class="card">
     <h3>Ce que vérifie la carte</h3>
-    <p>L&#x27;app demande à test.nextdns.io quel résolveur cet appareil utilise réellement, puis indique si c&#x27;est votre profil. La vérification se rafraîchit environ chaque minute : c&#x27;est un instantané.</p>
+    <p>L&#x27;app demande à test.nextdns.io quel résolveur cet appareil utilise réellement, puis indique si c&#x27;est votre profil. La vérification se rafraîchit environ chaque minute, sans que vous ayez à toucher la carte : c&#x27;est un instantané.</p>
     <div class="rule"></div>
     <h3>Il indique « non protégé »</h3>
     <p>L&#x27;appareil utilise un autre serveur DNS. Configurez les points de terminaison de votre profil, ou installez la configuration NextDNS, puis touchez la carte pour revérifier.</p>
+    <div class="rule"></div>
+    <h3>Alerte quand cet appareil quitte NextDNS</h3>
+    <p>L&#x27;app peut vous prévenir quand cet appareil ne résout plus via NextDNS. Activez l&#x27;interrupteur Alerte quand cet appareil quitte NextDNS : l&#x27;app vérifie le résolveur pendant qu&#x27;elle est ouverte et à nouveau depuis le rafraîchissement en arrière-plan, si bien que l&#x27;alerte peut vous parvenir alors que l&#x27;app est fermée. C&#x27;est une alerte locale, sur cet appareil uniquement, qui se déclenche une fois par incident. L&#x27;interrupteur est désactivé par défaut ; l&#x27;activer demande l&#x27;autorisation des notifications, et si vous la refusez l&#x27;interrupteur revient à désactivé. L&#x27;alerte ne fonctionne qu&#x27;avec un vrai compte, car le profil de démonstration simule une connexion qui fonctionne.</p>
   </div>
 
   <h2 class="section">Le journal des requêtes</h2>
@@ -102,6 +108,12 @@
     <div class="rule"></div>
     <h3>Règles en un geste</h3>
     <p>Depuis une requête, vous pouvez autoriser ou bloquer le domaine. L&#x27;app l&#x27;écrit aussitôt dans la liste d&#x27;autorisation ou de blocage du profil, et la requête suivante suit la règle.</p>
+    <div class="rule"></div>
+    <h3>Bloquer tout un site</h3>
+    <p>Depuis une requête, vous pouvez aussi bloquer le domaine racine. Cela bloque le site et tous ses sous-domaines, pas seulement l&#x27;hôte présent dans le journal. La même action est disponible depuis la carte Root Domains du tableau de bord.</p>
+    <div class="rule"></div>
+    <h3>Plusieurs requêtes à la fois</h3>
+    <p>Sélectionnez plusieurs requêtes dans le journal pour les traiter ensemble : copiez leurs domaines, ajoutez-les à la liste de blocage ou d&#x27;autorisation, ou bloquez leurs domaines racine d&#x27;un seul geste. Vous pouvez aussi exporter en CSV la liste affichée.</p>
   </div>
 
   <h2 class="section">Réglages</h2>
@@ -135,6 +147,15 @@
     <div class="rule"></div>
     <h3>Widgets et Raccourcis</h3>
     <p>Les widgets statistiques et connexion suivent chacun leur profil. L&#x27;action Raccourcis ouvre directement un onglet : un raccourci peut atterrir dans le journal ou les réglages.</p>
+    <div class="rule"></div>
+    <h3>Liens profonds</h3>
+    <p>Les Raccourcis et les widgets peuvent ouvrir un endroit précis de l&#x27;app avec un lien profond :</p>
+    <ul>
+      <li>dnspilot://tab/logs et dnspilot://tab/settings ouvrent un onglet.</li>
+      <li>dnspilot://profile/&lt;id&gt; ouvre un profil.</li>
+      <li>dnspilot://logs?status=&amp;q= ouvre le journal avec un filtre sur le statut et un terme de recherche.</li>
+      <li>dnspilot://settings/&lt;route&gt; ouvre une section des réglages.</li>
+    </ul>
   </div>
 
   <h2 class="section">Profil de démonstration et confidentialité</h2>
@@ -143,10 +164,19 @@
     <p>Sans compte, l&#x27;app crée un compte de démonstration généré sur l&#x27;appareil avec une graine fixe. Chaque écran devient utilisable et rien n&#x27;est envoyé.</p>
     <div class="rule"></div>
     <h3>Ce qui quitte l&#x27;appareil</h3>
-    <p>Uniquement des requêtes vers api.nextdns.io pour votre compte et vers test.nextdns.io pour le contrôle public. Aucune analytique, aucun rapport de plantage, aucun SDK publicitaire.</p>
+    <p>Uniquement des requêtes vers api.nextdns.io pour votre compte et vers test.nextdns.io pour le contrôle public, qui s&#x27;exécute aussi en arrière-plan. Aucune analytique, aucun rapport de plantage, aucun SDK publicitaire.</p>
     <div class="rule"></div>
     <h3>Votre clé API</h3>
     <p>Elle est stockée dans le trousseau et envoyée uniquement à api.nextdns.io, dans l&#x27;en-tête. La régénérer sur my.nextdns.io déconnecte l&#x27;app jusqu&#x27;à l&#x27;ajout de la nouvelle clé.</p>
+  </div>
+
+  <h2 class="section">Hors ligne et rafraîchissement en arrière-plan</h2>
+  <div class="card">
+    <h3>Utiliser l&#x27;app sans réseau</h3>
+    <p>Le tableau de bord, la liste des profils et les 200 dernières lignes du journal sont conservés sur l&#x27;appareil, si bien que l&#x27;app s&#x27;ouvre et fonctionne sans réseau. L&#x27;app indique quand les données affichées ont été enregistrées.</p>
+    <div class="rule"></div>
+    <h3>Rafraîchissement en arrière-plan</h3>
+    <p>Avec un vrai compte, l&#x27;app rafraîchit le cache du tableau de bord et les widgets environ toutes les 15 minutes pendant qu&#x27;elle est fermée. Ce rafraîchissement effectue aussi la vérification du résolveur pour l&#x27;alerte.</p>
   </div>
 
   <h2 class="section">Dépannage</h2>
@@ -176,7 +206,7 @@
     <div class="cols">
       <div class="who">
         <strong>DNS Pilot</strong>
-        Un client NextDNS pour iPhone et iPad, développé par JPHsystems en Belgique.
+        Un client NextDNS pour iPhone et iPad, développé par JPHsystems 🇧🇪 en Belgique.
       </div>
       <nav aria-label="Footer">
         <a href="index.html">Support</a>
@@ -186,7 +216,7 @@
         <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
       </nav>
     </div>
-    <p class="legal">© 2026 JPHsystems · version 0.1.3 · non affilié à NextDNS</p>
+    <p class="legal">© 2026 JPHsystems · version 0.1.9 · non affilié à NextDNS</p>
   </footer>
 
 </main>
