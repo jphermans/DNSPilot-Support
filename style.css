@@ -209,13 +209,19 @@ header.bar .spacer { flex: 1; }
 
 .hero {
   padding: 68px 0 8px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 28px;
-  align-items: center;
 }
+/* Only the landing page puts the app icon beside the copy. */
 @media (min-width: 820px) {
-  .hero { grid-template-columns: minmax(0, 1fr) 132px; padding-top: 80px; }
+  .hero-art {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    align-items: center;
+    padding-top: 80px;
+  }
 }
 
 .hero .kicker {
