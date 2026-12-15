@@ -80,7 +80,7 @@
     <p>It shows the query series for the selected range. Tap the range chip to switch between the last hour, day, week, month or three months, and to change the chart type. In the 24-hour, 7-day, 30-day and 3-month ranges it shows eight hours at a time: scroll it sideways to go further back. The time axis uses a 24-hour clock.</p>
     <div class="rule"></div>
     <h3>The breakdowns</h3>
-    <p>Tap a card to see the full list behind the number: domains, block reasons, devices, IPs, destinations, countries or query types, each with its share and its count.</p>
+    <p>Tap a card to see the full list behind the number: domains, block reasons, devices, IPs, destinations, countries or query types, each with its share and its count. Tap a device in the Devices card to see that device's own query chart.</p>
   </div>
 
   <h2 class="section">Connection status</h2>
@@ -101,7 +101,7 @@
   <h2 class="section">The query log</h2>
   <div class="card">
     <h3>Reading the log</h3>
-    <p>Every row is one DNS request: status, domain, device, protocol and time. Live log refreshes itself while it is open, at the interval you set in Preferences.</p>
+    <p>Every row is one DNS request: status, domain, device, protocol and time. Live log follows new requests as they are recorded and reconnects by itself when the connection drops. The export menu saves the rows shown, or the whole retained history, as CSV.</p>
     <div class="rule"></div>
     <h3>Filtering</h3>
     <p>Filter by status to see only blocked or only allowed requests, or by device to isolate one client. The search field matches domains as you type.</p>
@@ -149,7 +149,7 @@
     <p>Profiles can be shared by invite. An editor can change settings, a viewer can only look. The app hides the controls your role is not allowed to use.</p>
     <div class="rule"></div>
     <h3>Widgets and Shortcuts</h3>
-    <p>The statistics and connection widgets each follow a profile of their own. The Shortcuts action opens a tab directly, so a shortcut can land in the log or the settings.</p>
+    <p>The statistics, GAFAM and connection widgets each follow a profile of their own. The GAFAM widget shows how much of the traffic goes to Google, Amazon, Facebook, Apple, Microsoft and everyone else. The Shortcuts action opens a tab directly, so a shortcut can land in the log or the settings.</p>
     <div class="rule"></div>
     <h3>Deep links</h3>
     <p>Shortcuts and widgets can open a specific place in the app with a deep link:</p>
@@ -219,7 +219,7 @@
         <a href="https://github.com/jphermans" rel="noopener">GitHub</a>
       </nav>
     </div>
-    <p class="legal">© 2026 JPHsystems · version 0.2.3 · not affiliated with NextDNS</p>
+    <p class="legal">© 2026 JPHsystems · version 0.3.0 · not affiliated with NextDNS</p>
   </footer>
 
 </main>
